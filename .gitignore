@@ -1,0 +1,13 @@
+build/
+*.o
+*.obj
+.DS_Store
+
+# Immutable benchmark runs are generated locally or downloaded from RunPod.
+results/*/
+!results/.gitkeep
+
+__pycache__/
+*.py[cod]
+
+.claude/settings.local.json
