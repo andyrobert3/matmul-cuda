@@ -6,6 +6,8 @@ build/
 # Immutable benchmark runs are generated locally or downloaded from RunPod.
 results/*/
 !results/.gitkeep
+# ...except the run that backs part 2 of the article, which is published with it.
+!results/20260816T153122Z/
 
 __pycache__/
 *.py[cod]

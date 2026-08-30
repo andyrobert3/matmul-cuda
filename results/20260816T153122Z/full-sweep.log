@@ -1,0 +1,239 @@
+Run directory: /root/matmul-clean/results/20260816T153122Z
+Running correctness gate...
+cpu tiny: PASS max_abs_error=0 max_rel_error=0 checksum=32
+cpu sub_warp: PASS max_abs_error=1.1920928955078125e-07 max_rel_error=2.582824998935876e-06 checksum=3.2572041340172291
+cpu non_aligned: PASS max_abs_error=3.337860107421875e-06 max_rel_error=0.0028276713919308956 checksum=-693.43508955111975
+cuda-cols tiny: PASS max_abs_error=0 max_rel_error=0 checksum=32
+cuda-cols sub_warp: PASS max_abs_error=2.384185791015625e-07 max_rel_error=2.582824998935876e-06 checksum=3.2572040744125843
+cuda-cols non_aligned: PASS max_abs_error=3.337860107421875e-06 max_rel_error=0.0081797390527284502 checksum=-693.43506253345186
+cuda-rows tiny: PASS max_abs_error=0 max_rel_error=0 checksum=32
+cuda-rows sub_warp: PASS max_abs_error=2.384185791015625e-07 max_rel_error=2.582824998935876e-06 checksum=3.2572040744125843
+cuda-rows non_aligned: PASS max_abs_error=3.337860107421875e-06 max_rel_error=0.0081797390527284502 checksum=-693.43506253345186
+cublas tiny: PASS max_abs_error=0 max_rel_error=0 checksum=32
+cublas sub_warp: PASS max_abs_error=2.384185791015625e-07 max_rel_error=2.582824998935876e-06 checksum=3.2572040744125843
+cublas non_aligned: PASS max_abs_error=1.9073486328125e-06 max_rel_error=0.0023025613923709377 checksum=-693.43503711372614
+cuda-rows scale_exact_vs_cols: PASS max_abs_error=0 max_rel_error=0 checksum=-1698.2263693066343
+cuda-cols scale_vs_cublas: PASS max_abs_error=0 max_rel_error=0 checksum=-1698.2263693066343
+Correctness passed. Running benchmark sweep...
+round=1 variant=cpu shape=256x256x256 warmup=1 repetitions=5
+cpu M=256 N=256 K=256 samples=5 checksum=2112.8995501771569
+round=1 variant=cpu shape=512x512x512 warmup=1 repetitions=5
+cpu M=512 N=512 K=512 samples=5 checksum=-2043.1635859084781
+round=1 variant=cpu shape=1024x1024x1024 warmup=1 repetitions=5
+cpu M=1024 N=1024 K=1024 samples=5 checksum=-3070.448819125595
+round=1 variant=cpu shape=2048x2048x2048 warmup=1 repetitions=5
+cpu M=2048 N=2048 K=2048 samples=5 checksum=-6778.7787165835034
+round=1 variant=cuda-cols shape=256x256x256 warmup=10 repetitions=50
+cuda-cols M=256 N=256 K=256 samples=50 checksum=2112.8993176217627
+round=1 variant=cuda-cols shape=512x512x512 warmup=10 repetitions=50
+cuda-cols M=512 N=512 K=512 samples=50 checksum=-2043.1631415194024
+round=1 variant=cuda-cols shape=1024x1024x1024 warmup=10 repetitions=50
+cuda-cols M=1024 N=1024 K=1024 samples=50 checksum=-3070.4431443979302
+round=1 variant=cuda-cols shape=2048x2048x2048 warmup=10 repetitions=50
+cuda-cols M=2048 N=2048 K=2048 samples=50 checksum=-6778.7809981796236
+round=1 variant=cuda-cols shape=4096x4096x1 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=1 samples=50 checksum=27.26058220976843
+round=1 variant=cuda-cols shape=4096x4096x2 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=2 samples=50 checksum=-650.89836021786982
+round=1 variant=cuda-cols shape=4096x4096x4 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=4 samples=50 checksum=-1170.5367562526205
+round=1 variant=cuda-cols shape=4096x4096x8 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=8 samples=50 checksum=-408.66336572290629
+round=1 variant=cuda-cols shape=4096x4096x16 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=16 samples=50 checksum=2136.5340677208296
+round=1 variant=cuda-cols shape=4096x4096x32 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=32 samples=50 checksum=15097.131956216155
+round=1 variant=cuda-cols shape=4096x4096x64 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=64 samples=50 checksum=2033.1692314269812
+round=1 variant=cuda-cols shape=4096x4096x128 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=128 samples=50 checksum=7078.3459790293091
+round=1 variant=cuda-cols shape=4096x4096x256 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=256 samples=50 checksum=14873.423049858437
+round=1 variant=cuda-cols shape=4096x4096x512 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=512 samples=50 checksum=-25251.050172047529
+round=1 variant=cuda-cols shape=4096x4096x1024 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=1024 samples=50 checksum=3151.7581328966698
+round=1 variant=cuda-cols shape=4096x4096x2048 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=2048 samples=50 checksum=23041.118887478962
+round=1 variant=cuda-cols shape=4096x4096x4096 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=4096 samples=50 checksum=-1698.2263693066343
+round=1 variant=cuda-rows shape=256x256x256 warmup=10 repetitions=50
+cuda-rows M=256 N=256 K=256 samples=50 checksum=2112.8993176217627
+round=1 variant=cuda-rows shape=512x512x512 warmup=10 repetitions=50
+cuda-rows M=512 N=512 K=512 samples=50 checksum=-2043.1631415194024
+round=1 variant=cuda-rows shape=1024x1024x1024 warmup=10 repetitions=50
+cuda-rows M=1024 N=1024 K=1024 samples=50 checksum=-3070.4431443979302
+round=1 variant=cuda-rows shape=2048x2048x2048 warmup=10 repetitions=50
+cuda-rows M=2048 N=2048 K=2048 samples=50 checksum=-6778.7809981796236
+round=1 variant=cuda-rows shape=4096x4096x1 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=1 samples=50 checksum=27.26058220976843
+round=1 variant=cuda-rows shape=4096x4096x2 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=2 samples=50 checksum=-650.89836021786982
+round=1 variant=cuda-rows shape=4096x4096x4 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=4 samples=50 checksum=-1170.5367562526205
+round=1 variant=cuda-rows shape=4096x4096x8 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=8 samples=50 checksum=-408.66336572290629
+round=1 variant=cuda-rows shape=4096x4096x16 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=16 samples=50 checksum=2136.5340677208296
+round=1 variant=cuda-rows shape=4096x4096x32 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=32 samples=50 checksum=15097.131956216155
+round=1 variant=cuda-rows shape=4096x4096x64 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=64 samples=50 checksum=2033.1692314269812
+round=1 variant=cuda-rows shape=4096x4096x128 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=128 samples=50 checksum=7078.3459790293091
+round=1 variant=cuda-rows shape=4096x4096x256 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=256 samples=50 checksum=14873.423049858437
+round=1 variant=cuda-rows shape=4096x4096x512 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=512 samples=50 checksum=-25251.050172047529
+round=1 variant=cuda-rows shape=4096x4096x1024 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=1024 samples=50 checksum=3151.7581328966698
+round=1 variant=cuda-rows shape=4096x4096x2048 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=2048 samples=50 checksum=23041.118887478962
+round=1 variant=cuda-rows shape=4096x4096x4096 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=4096 samples=50 checksum=-1698.2263693066343
+round=1 variant=cublas shape=256x256x256 warmup=10 repetitions=50
+cublas M=256 N=256 K=256 samples=50 checksum=2112.8999837338924
+round=1 variant=cublas shape=512x512x512 warmup=10 repetitions=50
+cublas M=512 N=512 K=512 samples=50 checksum=-2043.1647391468287
+round=1 variant=cublas shape=1024x1024x1024 warmup=10 repetitions=50
+cublas M=1024 N=1024 K=1024 samples=50 checksum=-3070.4424664638937
+round=1 variant=cublas shape=2048x2048x2048 warmup=10 repetitions=50
+cublas M=2048 N=2048 K=2048 samples=50 checksum=-6778.7809981796236
+round=1 variant=cublas shape=4096x4096x1 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=1 samples=50 checksum=27.26058220976843
+round=1 variant=cublas shape=4096x4096x2 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=2 samples=50 checksum=-650.89836021786982
+round=1 variant=cublas shape=4096x4096x4 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=4 samples=50 checksum=-1170.5367562526205
+round=1 variant=cublas shape=4096x4096x8 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=8 samples=50 checksum=-408.66336572290629
+round=1 variant=cublas shape=4096x4096x16 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=16 samples=50 checksum=2136.5340677208296
+round=1 variant=cublas shape=4096x4096x32 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=32 samples=50 checksum=15097.131956216155
+round=1 variant=cublas shape=4096x4096x64 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=64 samples=50 checksum=2033.1692314269812
+round=1 variant=cublas shape=4096x4096x128 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=128 samples=50 checksum=7078.3459790293091
+round=1 variant=cublas shape=4096x4096x256 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=256 samples=50 checksum=14873.423049858437
+round=1 variant=cublas shape=4096x4096x512 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=512 samples=50 checksum=-25251.050172047529
+round=1 variant=cublas shape=4096x4096x1024 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=1024 samples=50 checksum=3151.7581328966698
+round=1 variant=cublas shape=4096x4096x2048 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=2048 samples=50 checksum=23041.118887478962
+round=1 variant=cublas shape=4096x4096x4096 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=4096 samples=50 checksum=-1698.2263693066343
+round=2 variant=cublas shape=256x256x256 warmup=10 repetitions=50
+cublas M=256 N=256 K=256 samples=50 checksum=2112.8999837338924
+round=2 variant=cublas shape=512x512x512 warmup=10 repetitions=50
+cublas M=512 N=512 K=512 samples=50 checksum=-2043.1647391468287
+round=2 variant=cublas shape=1024x1024x1024 warmup=10 repetitions=50
+cublas M=1024 N=1024 K=1024 samples=50 checksum=-3070.4424664638937
+round=2 variant=cublas shape=2048x2048x2048 warmup=10 repetitions=50
+cublas M=2048 N=2048 K=2048 samples=50 checksum=-6778.7809981796236
+round=2 variant=cublas shape=4096x4096x1 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=1 samples=50 checksum=27.26058220976843
+round=2 variant=cublas shape=4096x4096x2 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=2 samples=50 checksum=-650.89836021786982
+round=2 variant=cublas shape=4096x4096x4 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=4 samples=50 checksum=-1170.5367562526205
+round=2 variant=cublas shape=4096x4096x8 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=8 samples=50 checksum=-408.66336572290629
+round=2 variant=cublas shape=4096x4096x16 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=16 samples=50 checksum=2136.5340677208296
+round=2 variant=cublas shape=4096x4096x32 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=32 samples=50 checksum=15097.131956216155
+round=2 variant=cublas shape=4096x4096x64 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=64 samples=50 checksum=2033.1692314269812
+round=2 variant=cublas shape=4096x4096x128 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=128 samples=50 checksum=7078.3459790293091
+round=2 variant=cublas shape=4096x4096x256 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=256 samples=50 checksum=14873.423049858437
+round=2 variant=cublas shape=4096x4096x512 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=512 samples=50 checksum=-25251.050172047529
+round=2 variant=cublas shape=4096x4096x1024 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=1024 samples=50 checksum=3151.7581328966698
+round=2 variant=cublas shape=4096x4096x2048 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=2048 samples=50 checksum=23041.118887478962
+round=2 variant=cublas shape=4096x4096x4096 warmup=10 repetitions=50
+cublas M=4096 N=4096 K=4096 samples=50 checksum=-1698.2263693066343
+round=2 variant=cuda-rows shape=256x256x256 warmup=10 repetitions=50
+cuda-rows M=256 N=256 K=256 samples=50 checksum=2112.8993176217627
+round=2 variant=cuda-rows shape=512x512x512 warmup=10 repetitions=50
+cuda-rows M=512 N=512 K=512 samples=50 checksum=-2043.1631415194024
+round=2 variant=cuda-rows shape=1024x1024x1024 warmup=10 repetitions=50
+cuda-rows M=1024 N=1024 K=1024 samples=50 checksum=-3070.4431443979302
+round=2 variant=cuda-rows shape=2048x2048x2048 warmup=10 repetitions=50
+cuda-rows M=2048 N=2048 K=2048 samples=50 checksum=-6778.7809981796236
+round=2 variant=cuda-rows shape=4096x4096x1 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=1 samples=50 checksum=27.26058220976843
+round=2 variant=cuda-rows shape=4096x4096x2 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=2 samples=50 checksum=-650.89836021786982
+round=2 variant=cuda-rows shape=4096x4096x4 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=4 samples=50 checksum=-1170.5367562526205
+round=2 variant=cuda-rows shape=4096x4096x8 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=8 samples=50 checksum=-408.66336572290629
+round=2 variant=cuda-rows shape=4096x4096x16 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=16 samples=50 checksum=2136.5340677208296
+round=2 variant=cuda-rows shape=4096x4096x32 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=32 samples=50 checksum=15097.131956216155
+round=2 variant=cuda-rows shape=4096x4096x64 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=64 samples=50 checksum=2033.1692314269812
+round=2 variant=cuda-rows shape=4096x4096x128 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=128 samples=50 checksum=7078.3459790293091
+round=2 variant=cuda-rows shape=4096x4096x256 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=256 samples=50 checksum=14873.423049858437
+round=2 variant=cuda-rows shape=4096x4096x512 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=512 samples=50 checksum=-25251.050172047529
+round=2 variant=cuda-rows shape=4096x4096x1024 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=1024 samples=50 checksum=3151.7581328966698
+round=2 variant=cuda-rows shape=4096x4096x2048 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=2048 samples=50 checksum=23041.118887478962
+round=2 variant=cuda-rows shape=4096x4096x4096 warmup=10 repetitions=50
+cuda-rows M=4096 N=4096 K=4096 samples=50 checksum=-1698.2263693066343
+round=2 variant=cuda-cols shape=256x256x256 warmup=10 repetitions=50
+cuda-cols M=256 N=256 K=256 samples=50 checksum=2112.8993176217627
+round=2 variant=cuda-cols shape=512x512x512 warmup=10 repetitions=50
+cuda-cols M=512 N=512 K=512 samples=50 checksum=-2043.1631415194024
+round=2 variant=cuda-cols shape=1024x1024x1024 warmup=10 repetitions=50
+cuda-cols M=1024 N=1024 K=1024 samples=50 checksum=-3070.4431443979302
+round=2 variant=cuda-cols shape=2048x2048x2048 warmup=10 repetitions=50
+cuda-cols M=2048 N=2048 K=2048 samples=50 checksum=-6778.7809981796236
+round=2 variant=cuda-cols shape=4096x4096x1 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=1 samples=50 checksum=27.26058220976843
+round=2 variant=cuda-cols shape=4096x4096x2 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=2 samples=50 checksum=-650.89836021786982
+round=2 variant=cuda-cols shape=4096x4096x4 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=4 samples=50 checksum=-1170.5367562526205
+round=2 variant=cuda-cols shape=4096x4096x8 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=8 samples=50 checksum=-408.66336572290629
+round=2 variant=cuda-cols shape=4096x4096x16 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=16 samples=50 checksum=2136.5340677208296
+round=2 variant=cuda-cols shape=4096x4096x32 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=32 samples=50 checksum=15097.131956216155
+round=2 variant=cuda-cols shape=4096x4096x64 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=64 samples=50 checksum=2033.1692314269812
+round=2 variant=cuda-cols shape=4096x4096x128 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=128 samples=50 checksum=7078.3459790293091
+round=2 variant=cuda-cols shape=4096x4096x256 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=256 samples=50 checksum=14873.423049858437
+round=2 variant=cuda-cols shape=4096x4096x512 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=512 samples=50 checksum=-25251.050172047529
+round=2 variant=cuda-cols shape=4096x4096x1024 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=1024 samples=50 checksum=3151.7581328966698
+round=2 variant=cuda-cols shape=4096x4096x2048 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=2048 samples=50 checksum=23041.118887478962
+round=2 variant=cuda-cols shape=4096x4096x4096 warmup=10 repetitions=50
+cuda-cols M=4096 N=4096 K=4096 samples=50 checksum=-1698.2263693066343
+round=2 variant=cpu shape=256x256x256 warmup=1 repetitions=5
+cpu M=256 N=256 K=256 samples=5 checksum=2112.8995501771569
+round=2 variant=cpu shape=512x512x512 warmup=1 repetitions=5
+cpu M=512 N=512 K=512 samples=5 checksum=-2043.1635859084781
+round=2 variant=cpu shape=1024x1024x1024 warmup=1 repetitions=5
+cpu M=1024 N=1024 K=1024 samples=5 checksum=-3070.448819125595
+round=2 variant=cpu shape=2048x2048x2048 warmup=1 repetitions=5
+cpu M=2048 N=2048 K=2048 samples=5 checksum=-6778.7787165835034
+Summarizing 5140 raw samples...
+Complete: /root/matmul-clean/results/20260816T153122Z
