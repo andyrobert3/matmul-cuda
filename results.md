@@ -96,17 +96,17 @@ cuda-rows scale_exact_vs_cols: PASS  max_abs_error=0  max_rel_error=0
 ```
 
 `cuda-rows` and `cuda-cols` produced **bitwise-identical outputs** at zero tolerance for
-the recorded 256³ quick check and 4096³ full check. They use the same source-level
-accumulation order and inputs, and the build disables fast math. This rules out differing
-output values as the explanation for the measured gap. It does not prove that memory is
-the only cost: the mappings also change address calculations, and timings alone cannot
-identify the dominant hardware mechanism.
+the recorded 4096³ full check. They use the same source-level accumulation order and
+inputs, and the build disables fast math. This rules out differing output values as the
+explanation for the measured gap. It does not prove that memory is the only cost: the
+mappings also change address calculations, and timings alone cannot identify the dominant
+hardware mechanism.
 
-The strict/pedantic cuBLAS comparison differed from `cuda-cols` by `1.14e-5` at 256³ but
-reported `max_abs_error=0` at 4096³. The harness requests the default pedantic GEMM and
-does not record cuBLAS's internal algorithm selection. The correctness contract remains
-tolerance-based: the full-size bitwise match is an observation from this run, not evidence
-that cuBLAS generally accumulates identically to the naive kernel.
+The strict/pedantic cuBLAS comparison also reported `max_abs_error=0` at 4096³. The
+harness requests the default pedantic GEMM and does not record cuBLAS's internal algorithm
+selection. The correctness contract remains tolerance-based: the full-size bitwise match
+is an observation from this run, not evidence that cuBLAS generally accumulates
+identically to the naive kernel.
 
 ## 5. Not measured — Nsight Compute
 
